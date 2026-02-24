@@ -1,0 +1,34 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/trent_safety_hook.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/trent_safety_hook.py\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Before ending this session, verify: (1) No secrets were displayed in full anywhere in this conversation. (2) No state-changing commands were run without Trent's explicit confirmation. (3) If any changes were made on the VPS, a health check confirmed success. If any of these are not met, flag the issue to Trent now before ending."
+          }
+        ]
+      }
+    ]
+  }
+}
